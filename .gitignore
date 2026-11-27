@@ -1,29 +1,53 @@
 
+# ==============================
 # Python cache
+# ==============================
 __pycache__/
 *.py[cod]
+*.pyo
 
-# Virtual environment
+# ==============================
+# Virtual environments
+# ==============================
 .venv/
+.venv-linux/
 venv/
+ENV/
 
-# Jupyter
+# ==============================
+# Jupyter Notebook
+# ==============================
 .ipynb_checkpoints/
 
+# ==============================
 # Environment variables and secrets
+# ==============================
 .env
 .env.*
+!.env.example
 
+# ==============================
 # Model files
+# ==============================
 models/*.pkl
 models/*.joblib
 models/*.json
 
-# Data files
+# ==============================
+# Dataset files
+# ==============================
 data/raw/*
 data/processed/*
 
+# ==============================
 # IDE and OS files
+# ==============================
 .vscode/
 .DS_Store
 Thumbs.db
+
+# ==============================
+# Logs and temporary files
+# ==============================
+*.log
+*.tmp
