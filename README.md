@@ -63,7 +63,6 @@ sentinelguard/
 ├── .gitignore
 └── README.md
 ```
-
 ## Installation and Setup
 
 ### 1. Clone the repository
@@ -86,21 +85,9 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-### 4. Prepare the dataset and generate model files
+### 4. Run the Application
 
-Download the Kaggle dataset and place it at `data/raw/creditcard.csv`.
-
-Run the notebooks in this order:
-
-1. `01_eda.ipynb`
-2. `02_preprocessing.ipynb`
-3. `03_model_training.ipynb`
-
-These notebooks perform analysis, preprocessing, model training and evaluation, and generate the model artifacts required by the application.
-
-**Important:** Dataset files, processed data and saved model artifacts are excluded from GitHub through `.gitignore`. You must download the dataset and generate the required model files locally before starting the application.
-
-## Running the Application
+The trained model artifacts are already included in this repository. You do not need to download the dataset or retrain the model to run the application.
 
 Start the FastAPI backend:
 
@@ -108,9 +95,9 @@ Start the FastAPI backend:
 uvicorn api.main:app --reload
 ```
 
-API address: `http://127.0.0.1:8000`
+API address: http://127.0.0.1:8000
 
-Interactive API documentation: `http://127.0.0.1:8000/docs`
+Interactive API documentation: http://127.0.0.1:8000/docs
 
 Open a second terminal, activate the virtual environment, and start Streamlit:
 
@@ -118,54 +105,19 @@ Open a second terminal, activate the virtual environment, and start Streamlit:
 streamlit run dashboard/app.py
 ```
 
-Dashboard address: `http://localhost:8501`
+Dashboard address: http://localhost:8501
 
-## API Endpoints
+## Retraining the Model
 
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/` | API status |
-| GET | `/health` | Health check |
-| POST | `/predict` | Predict transaction fraud |
+If you want to explore the dataset or train the model again:
 
-The prediction endpoint accepts 30 transaction features in dataset order and returns the prediction status, fraud score and decision threshold.
+1. Download the Credit Card Fraud Detection dataset from Kaggle.
+2. Place `creditcard.csv` inside `data/raw/`.
+3. Run the notebooks in this order:
+   - `01_eda.ipynb`
+   - `02_preprocessing.ipynb`
+   - `03_model_training.ipynb`
 
-## Model Evaluation
+These notebooks perform data analysis, preprocessing, model training and evaluation, and generate model artifacts.
 
-The selected Random Forest model was evaluated on an untouched test set using a decision threshold of 0.46.
-
-| Metric | Result |
-|---|---:|
-| Precision | 0.96 |
-| Recall | 0.71 |
-| Fraud F1-score | 0.81 |
-| PR-AUC | 0.8092 |
-| ROC-AUC | 0.9193 |
-
-These results are from the benchmark dataset and do not guarantee equivalent performance on real-world banking transactions.
-
-## Limitations
-
-- This is an academic machine learning prototype, not a production banking system.
-- It does not connect to actual bank accounts or payment gateways.
-- It does not block or authorize transactions.
-- The dataset contains anonymized features and does not provide customer, merchant, device or location information.
-- Production deployment would require additional security, monitoring, validation and integration work.
-
-## Future Improvements
-
-- Real-time transaction data integration
-- Production-grade authentication and authorization
-- Model monitoring and drift detection
-- Improved explainability and reporting
-- Cloud deployment and scalable infrastructure
-
-## Author
-
-**Siddarth**
-
-GitHub: https://github.com/siddarthdev1
-
-## License
-
-This project is intended for educational and portfolio purposes.
+**Note:** Dataset files, processed data and intermediate model files are excluded from GitHub. The two model artifacts required to run the application (`final_model_bundle.joblib` and `scaler.joblib`) are included.
