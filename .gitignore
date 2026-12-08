@@ -33,6 +33,9 @@ models/*.pkl
 models/*.joblib
 models/*.json
 
+!models/final_model_bundle.joblib
+!models/scaler.joblib
+
 # ==============================
 # Dataset files
 # ==============================
